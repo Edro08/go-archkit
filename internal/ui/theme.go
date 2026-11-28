@@ -64,15 +64,15 @@ func RenderHeader(section string) string {
 	var b strings.Builder
 	b.WriteString("\n")
 	if section != "" {
-		b.WriteString(fmt.Sprintf("  %s %s %s\n",
+		fmt.Fprintf(&b, "  %s %s %s\n",
 			styleTitle.Render("Archkit v2.0"),
 			styleSubtitle.Render("›"),
 			lipgloss.NewStyle().Bold(true).Foreground(colorText).Render(section),
-		))
+		)
 	} else {
-		b.WriteString(fmt.Sprintf("  %s\n", styleTitle.Render("Archkit v2.0")))
+		fmt.Fprintf(&b, "  %s\n", styleTitle.Render("Archkit v2.0"))
 	}
-	b.WriteString(fmt.Sprintf("  %s\n\n", styleDivider.Render(strings.Repeat("─", 54))))
+	fmt.Fprintf(&b, "  %s\n\n", styleDivider.Render(strings.Repeat("─", 54)))
 	return b.String()
 }
 
