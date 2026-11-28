@@ -7,7 +7,6 @@ import (
 	"math/big"
 	"os"
 	"path/filepath"
-	"strconv"
 	"strings"
 
 	"github.com/charmbracelet/huh"
@@ -346,18 +345,6 @@ func validateDir(s string) error {
 	info, err := os.Stat(s)
 	if err != nil || !info.IsDir() {
 		return fmt.Errorf("la carpeta %q no existe", s)
-	}
-	return nil
-}
-
-func validateInt(s string) error {
-	s = strings.TrimSpace(s)
-	if s == "" {
-		return nil
-	}
-	_, err := strconv.Atoi(s)
-	if err != nil {
-		return errors.New("debe ser un número entero")
 	}
 	return nil
 }
