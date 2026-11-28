@@ -18,7 +18,7 @@ Cuenta con una **TUI minimalista e interactiva** (construida con [Charm](https:/
 
 ## ⚡ Compilación y Uso
 
-**Requiere Go 1.25 o posterior:**
+**Requiere Go 1.27.4 o posterior:**
 
 ```powershell
 go build -o archkit.exe .
