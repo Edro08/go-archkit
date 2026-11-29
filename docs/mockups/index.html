@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mockups — Archkit v2.0 (TUI)</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="mockup-shell.css" />
+  </head>
+  <body
+    class="mockup-shell"
+    data-default-viewport="terminal"
+    data-allowed-viewports="terminal,fluid"
+    data-default-app-theme="dark"
+  >
+    <!-- Sidebar: Screen Inventory -->
+    <aside class="shell-sidebar">
+      <div class="shell-brand">
+        <span class="shell-brand-badge" aria-hidden="true">
+          <svg class="icon icon-lg" viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="shell-brand-title">Archkit v2.0</h1>
+          <p class="shell-brand-subtitle">Go CLI / TUI · Huh + Lipgloss</p>
+        </div>
+      </div>
+
+      <nav class="shell-nav" aria-label="Pantallas TUI">
+        <div class="shell-nav-label">Inicio</div>
+        <button
+          type="button"
+          class="shell-screen-btn is-active"
+          data-screen-terminal="screens/01-main-menu.html"
+          data-screen-fluid="screens/01-main-menu.html"
+          data-viewport-hint="terminal"
+        >
+          <span class="shell-screen-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/>
+            </svg>
+          </span>
+          <span class="shell-screen-text">
+            <strong>01 · Menú Principal</strong>
+            <span>Selector de operaciones y salida</span>
+          </span>
+        </button>
+
+        <div class="shell-nav-label">Operaciones (Formularios)</div>
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-terminal="screens/02-ext-changer.html"
+          data-screen-fluid="screens/02-ext-changer.html"
+          data-viewport-hint="terminal"
+        >
+          <span class="shell-screen-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/>
+            </svg>
+          </span>
+          <span class="shell-screen-text">
+            <strong>02 · Cambiar Extensiones</strong>
+            <span>Origen, destino y recursividad</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-terminal="screens/03-numbering.html"
+          data-screen-fluid="screens/03-numbering.html"
+          data-viewport-hint="terminal"
+        >
+          <span class="shell-screen-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z"/>
+            </svg>
+          </span>
+          <span class="shell-screen-text">
+            <strong>03 · Numerar en Serie</strong>
+            <span>Orden natural, padding y destino</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-terminal="screens/04-renamer.html"
+          data-screen-fluid="screens/04-renamer.html"
+          data-viewport-hint="terminal"
+        >
+          <span class="shell-screen-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M11 6c1.38 0 2.63.56 3.54 1.46L12 10h6V4l-2.05 2.05C14.68 4.78 12.93 4 11 4c-3.53 0-6.43 2.61-6.92 6H6.1c.46-2.28 2.48-4 4.9-4zm5.64 9.14c.66-.9 1.12-1.97 1.28-3.14H15.9c-.46 2.28-2.48 4-4.9 4-1.38 0-2.63-.56-3.54-1.46L10 12H4v6l2.05-2.05C7.32 17.22 9.07 18 11 18c1.55 0 2.98-.51 4.14-1.36L20 21.49 21.49 20l-4.85-4.86z"/>
+            </svg>
+          </span>
+          <span class="shell-screen-text">
+            <strong>04 · Buscar y Reemplazar</strong>
+            <span>Texto, prefijo, sufijo y case</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-terminal="screens/05-normalizer.html"
+          data-screen-fluid="screens/05-normalizer.html"
+          data-viewport-hint="terminal"
+        >
+          <span class="shell-screen-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"/>
+            </svg>
+          </span>
+          <span class="shell-screen-text">
+            <strong>05 · Normalizar Nombres</strong>
+            <span>kebab, snake, camel, Pascal</span>
+          </span>
+        </button>
+
+        <div class="shell-nav-label">Revisión y Resultado</div>
+        <button
+          type="button"
+          class="shell-screen-btn"
+          data-screen-terminal="screens/06-preview-exec.html"
+          data-screen-fluid="screens/06-preview-exec.html"
+          data-viewport-hint="terminal"
+        >
+          <span class="shell-screen-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H4V5h16v14zM19.41 10.42 17.99 9l-3.17 3.17-1.41-1.42L12 12.16 14.82 15l4.59-4.58zM5 7h5v2H5V7zm0 4h5v2H5v-2zm0 4h5v2H5v-2z"/>
+            </svg>
+          </span>
+          <span class="shell-screen-text">
+            <strong>06 · Vista Previa y Ejecución</strong>
+            <span>Diff, colisiones, éxito y errores</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="shell-sidebar-footer">
+        <span>docs/mockups</span>
+        <span>v2.0</span>
+      </div>
+    </aside>
+
+    <!-- Topbar: Viewport & Theme Controls -->
+    <header class="shell-topbar">
+      <div class="shell-controls-group">
+        <span class="shell-control-label">Viewport</span>
+        <div class="segmented" role="group" aria-label="Viewport">
+          <button type="button" data-viewport-btn="mobile">Mobile</button>
+          <button type="button" data-viewport-btn="tablet">Tablet</button>
+          <button type="button" data-viewport-btn="desktop">Desktop</button>
+          <button type="button" data-viewport-btn="terminal">Terminal</button>
+          <button type="button" data-viewport-btn="fluid">Fluid</button>
+        </div>
+      </div>
+
+      <div class="shell-topbar-right">
+        <div class="shell-controls-group">
+          <span class="shell-control-label">App</span>
+          <div class="segmented" role="group" aria-label="Tema de la App">
+            <button type="button" data-app-theme-btn="light">Light</button>
+            <button type="button" data-app-theme-btn="dark">Dark</button>
+          </div>
+        </div>
+
+        <div class="shell-controls-group">
+          <span class="shell-control-label">Visor</span>
+          <div class="segmented" role="group" aria-label="Tema del Visor">
+            <button type="button" data-shell-theme-btn="light">Light</button>
+            <button type="button" data-shell-theme-btn="dark">Dark</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Preview Stage -->
+    <main id="shell-stage" class="shell-stage">
+      <!-- Dynamic Row 2: Contextual Sub-states & Sub-actions for Active Screen -->
+      <div
+        id="shell-substate-bar"
+        class="shell-substate-bar"
+        role="group"
+        aria-label="Sub-estados y sub-acciones de la pantalla"
+      ></div>
+
+      <div class="viewport-meta">
+        <span id="viewport-meta-label">Terminal / TUI · 860 × 540</span>
+        <span>·</span>
+        <span>Navegación y sub-estados clicables · Light + Dark OLED</span>
+      </div>
+
+      <div id="viewport-frame" class="viewport-frame" data-viewport="terminal">
+        <iframe
+          id="mockup-iframe"
+          class="viewport-iframe"
+          title="Archkit TUI Mockup Preview"
+        ></iframe>
+      </div>
+    </main>
+
+    <script src="mockup-shell.js"></script>
+  </body>
+</html>

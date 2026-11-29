@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-state="diff-ready">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06 · Vista Previa y Ejecución — Archkit v2.0</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+  </head>
+  <body class="mockup-screen mockup-tui">
+    <!-- SUB-STATE 1: DIFF LIMPIO Y CONFIRMACIÓN (preview.go:41-109) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="diff-ready"
+      data-state-label="1. Diff limpio (Confirmar)"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Vista Previa</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./fotos</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Vista Previa</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <p class="tui-summary">
+            Se modificarán 5 de 5 archivos en <span class="tui-summary-dir">./fotos</span>:
+          </p>
+
+          <div class="tui-diff-list">
+            <div class="tui-diff-row">
+              <span class="tui-old-name">IMG_0001.jpeg</span>
+              <span class="tui-diff-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </span>
+              <span class="tui-new-name">IMG_0001.jpg</span>
+            </div>
+            <div class="tui-diff-row">
+              <span class="tui-old-name">IMG_0002.jpeg</span>
+              <span class="tui-diff-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </span>
+              <span class="tui-new-name">IMG_0002.jpg</span>
+            </div>
+            <div class="tui-diff-row">
+              <span class="tui-old-name">IMG_0003.jpeg</span>
+              <span class="tui-diff-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </span>
+              <span class="tui-new-name">IMG_0003.jpg</span>
+            </div>
+            <div class="tui-diff-row">
+              <span class="tui-old-name">retrato_estudio.jpeg</span>
+              <span class="tui-diff-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </span>
+              <span class="tui-new-name">retrato_estudio.jpg</span>
+            </div>
+            <div class="tui-diff-row">
+              <span class="tui-old-name">portada_2026.jpeg</span>
+              <span class="tui-diff-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </span>
+              <span class="tui-new-name">portada_2026.jpg</span>
+            </div>
+          </div>
+
+          <div class="tui-prompt">¿Deseas aplicar estos cambios?</div>
+          <div class="tui-menu">
+            <button type="button" class="tui-menu-item is-selected" data-set-state="exec-success">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Sí, aplicar cambios</span>
+            </button>
+            <a class="tui-menu-item" href="02-ext-changer.html#state=filled">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Volver a editar parámetros</span>
+            </a>
+            <a class="tui-menu-item" href="01-main-menu.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Cancelar</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 2: LISTA LARGA TRUNCADA A 20 ITEMS (preview.go:45-63) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="diff-truncated"
+      data-state-label="2. Lista larga (&gt;20 archivos)"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Vista Previa</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./galeria</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Vista Previa</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <p class="tui-summary">
+            Se modificarán 48 de 48 archivos en <span class="tui-summary-dir">./galeria</span>:
+          </p>
+
+          <div class="tui-diff-list">
+            <div class="tui-diff-row"><span class="tui-old-name">foto_1.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">001.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_2.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">002.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_3.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">003.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_4.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">004.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_5.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">005.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_6.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">006.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_7.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">007.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_8.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">008.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_9.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">009.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_10.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">010.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_11.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">011.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_12.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">012.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_13.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">013.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_14.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">014.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_15.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">015.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_16.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">016.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_17.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">017.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_18.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">018.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_19.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">019.png</span></div>
+            <div class="tui-diff-row"><span class="tui-old-name">foto_20.png</span><span class="tui-diff-arrow" aria-hidden="true"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></span><span class="tui-new-name">020.png</span></div>
+            <div class="tui-more-line">... y 28 archivos más.</div>
+          </div>
+
+          <div class="tui-prompt">¿Deseas aplicar estos cambios?</div>
+          <div class="tui-menu">
+            <button type="button" class="tui-menu-item is-selected" data-set-state="exec-success">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Sí, aplicar cambios</span>
+            </button>
+            <a class="tui-menu-item" href="03-numbering.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Volver a editar parámetros</span>
+            </a>
+            <a class="tui-menu-item" href="01-main-menu.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Cancelar</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 3: COLISIÓN DETECTADA — CONFIRMACIÓN BLOQUEADA (preview.go:67-90) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="collision"
+      data-state-label="3. Colisión (Bloqueado)"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Vista Previa</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./docs</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Vista Previa</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <p class="tui-summary">
+            Se modificarán 3 de 3 archivos en <span class="tui-summary-dir">./docs</span>:
+          </p>
+
+          <div class="tui-diff-list">
+            <div class="tui-diff-row">
+              <span class="tui-old-name">Guia Inicio.md</span>
+              <span class="tui-diff-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </span>
+              <span class="tui-new-name">guia_inicio.md</span>
+            </div>
+            <div class="tui-diff-row">
+              <span class="tui-old-name">guia-inicio.md</span>
+              <span class="tui-diff-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </span>
+              <span class="tui-new-name">guia_inicio.md</span>
+            </div>
+            <div class="tui-diff-row">
+              <span class="tui-old-name">Manual Usuario.md</span>
+              <span class="tui-diff-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </span>
+              <span class="tui-new-name">manual_usuario.md</span>
+            </div>
+          </div>
+
+          <div class="tui-collision-box">
+            <div class="tui-status-line is-error" style="margin-bottom: 4px">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+              </svg>
+              <span>Se detectaron conflictos que impiden aplicar los cambios:</span>
+            </div>
+            <ul class="tui-collision-list">
+              <li>
+                <span class="tui-bullet-dot" aria-hidden="true"></span>
+                <span>Conflicto interno: "Guia Inicio.md" y "guia-inicio.md" tienen el mismo destino "guia_inicio.md"</span>
+              </li>
+              <li>
+                <span class="tui-bullet-dot" aria-hidden="true"></span>
+                <span>El archivo destino ya existe en disco: "manual_usuario.md"</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tui-prompt">¿Qué deseas hacer?</div>
+          <div class="tui-menu">
+            <a class="tui-menu-item is-selected" href="05-normalizer.html#state=select-snake">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Volver a editar parámetros</span>
+            </a>
+            <a class="tui-menu-item" href="01-main-menu.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Cancelar operación</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 4: SIN CAMBIOS (preview.go:26-39) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="empty"
+      data-state-label="4. Sin cambios"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Vista Previa</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./fotos</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Vista Previa</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-status-line is-muted">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <span>No se encontraron archivos que requieran cambios.</span>
+          </div>
+
+          <div class="tui-prompt">Acción</div>
+          <div class="tui-menu">
+            <a class="tui-menu-item is-selected" href="01-main-menu.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Regresar al menú principal</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 5: EJECUCIÓN EXITOSA (app.go:192-196, 214-225) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="exec-success"
+      data-state-label="5. Ejecución exitosa"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Resultado</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./fotos</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Vista Previa</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-status-line is-success">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            <span>¡Listo! 5 archivos procesados con éxito.</span>
+          </div>
+
+          <div class="tui-prompt">Presiona Enter para continuar</div>
+          <div class="tui-menu">
+            <a class="tui-menu-item is-selected" href="01-main-menu.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Continuar</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 6: EJECUCIÓN PARCIAL CON ERRORES (app.go:197-203) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="exec-partial"
+      data-state-label="6. Parcial (Con errores)"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Resultado</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./fotos</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Vista Previa</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-status-line is-warning">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+            </svg>
+            <span>Operación finalizada: 4 procesados, 1 errores.</span>
+          </div>
+
+          <div class="tui-prompt">Presiona Enter para continuar</div>
+          <div class="tui-menu">
+            <a class="tui-menu-item is-selected" href="01-main-menu.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Continuar</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 7: ERROR DE EJECUCIÓN / DISCO (app.go:206-212 + executor.go:45) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="exec-error"
+      data-state-label="7. Error de ejecución"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Error</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./fotos</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Vista Previa</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-status-line is-error">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>
+            </svg>
+            <span>Error: se detectaron conflictos que impiden la ejecución: El archivo destino ya existe en disco: "IMG_0001.jpg"</span>
+          </div>
+
+          <div class="tui-prompt">Presiona Enter para continuar</div>
+          <div class="tui-menu">
+            <a class="tui-menu-item is-selected" href="01-main-menu.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+              </span>
+              <span>Continuar</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

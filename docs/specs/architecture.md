@@ -25,12 +25,15 @@ go-archkit/
 │       ├── theme.go            # Estilos minimalistas unificados (lipgloss)
 │       ├── forms/              # Formularios interactivos (huh)
 │       └── views/              # Vista previa / diff de cambios
-└── agents/                     # Contexto, especificaciones e historial del agente
-    ├── context/
-    │   ├── history.md
-    │   └── fases.md
-    └── specs/
-        └── architecture.md
+├── docs/                       # Especificaciones y mockups interactivos
+│   ├── specs/
+│   │   ├── architecture.md     # Reglas de arquitectura y límites de paquetes
+│   │   └── design.md           # Especificación de diseño TUI y flujos
+│   └── mockups/                # Visor interactivo offline (Terminal + Fluid)
+└── agents/                     # Contexto e historial del agente
+    └── context/
+        ├── history.md
+        └── phases.md
 ```
 
 ## 3. Reglas de Validación y Seguridad en Filesystem

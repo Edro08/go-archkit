@@ -1,7 +1,8 @@
 # Agent Instructions
 
-Read the applicable specifications in `agents/specs/` before modifying code:
-- `agents/specs/architecture.md`: package boundaries, dependency direction, and composition rules.
+Read the applicable specifications in `docs/specs/` before modifying code:
+- `docs/specs/architecture.md`: package boundaries, dependency direction, and composition rules.
+- `docs/specs/design.md`: UI/TUI design specification, flows, and links to interactive mockups in `docs/mockups/`.
 
 ## Context and Progress Tracking
 
