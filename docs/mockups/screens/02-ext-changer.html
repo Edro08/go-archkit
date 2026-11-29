@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-state="default">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02 · Cambiar Extensiones — Archkit v2.0</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+  </head>
+  <body class="mockup-screen mockup-tui">
+    <!-- SUB-STATE 1: FORMULARIO INICIAL -->
+    <section
+      class="tui-view-shell"
+      data-state-view="default"
+      data-state-label="1. Formulario inicial"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Cambiar Extensiones</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Cambiar Extensiones</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-form">
+            <div class="tui-field is-focused">
+              <span class="tui-field-label">Carpeta:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-val">.</span><span class="tui-cursor" aria-hidden="true"></span>
+            </div>
+
+            <div class="tui-field">
+              <span class="tui-field-label">Extensión actual:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-placeholder">ej. .jpeg</span>
+            </div>
+
+            <div class="tui-field">
+              <span class="tui-field-label">Nueva extensión:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-placeholder">ej. .jpg</span>
+            </div>
+
+            <div class="tui-field">
+              <span class="tui-field-label">¿Incluir subcarpetas?</span>
+              <span class="tui-confirm-buttons">
+                <span class="tui-btn-opt">Yes</span>
+                <span class="tui-btn-opt is-active">No</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="tui-quick-actions">
+            <button type="button" class="tui-action-btn is-primary" data-set-state="filled">
+              <span>Completar ejemplo</span>
+            </button>
+            <button type="button" class="tui-action-btn" data-set-state="validation-error">
+              <span>Simular error inline</span>
+            </button>
+            <a class="tui-action-btn" href="01-main-menu.html">
+              <span>Esc · Menú principal</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 2: PARÁMETROS LISTOS PARA VISTA PREVIA -->
+    <section
+      class="tui-view-shell"
+      data-state-view="filled"
+      data-state-label="2. Parámetros listos"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Cambiar Extensiones</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./fotos</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Cambiar Extensiones</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-form">
+            <div class="tui-field">
+              <span class="tui-field-label">Carpeta:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-val">./fotos</span>
+            </div>
+
+            <div class="tui-field">
+              <span class="tui-field-label">Extensión actual:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-val">.jpeg</span>
+            </div>
+
+            <div class="tui-field">
+              <span class="tui-field-label">Nueva extensión:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-val">.jpg</span>
+            </div>
+
+            <div class="tui-field is-focused">
+              <span class="tui-field-label">¿Incluir subcarpetas?</span>
+              <span class="tui-confirm-buttons">
+                <span class="tui-btn-opt is-active">Yes</span>
+                <span class="tui-btn-opt">No</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="tui-quick-actions">
+            <a class="tui-action-btn is-primary" href="06-preview-exec.html">
+              <span>Enter · Ver vista previa</span>
+            </a>
+            <button type="button" class="tui-action-btn" data-set-state="same-ext-error">
+              <span>Probar misma extensión</span>
+            </button>
+            <a class="tui-action-btn" href="01-main-menu.html">
+              <span>Esc · Cancelar</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 3: VALIDACIÓN INLINE (forms.go:45,56,347) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="validation-error"
+      data-state-label="3. Validación inline"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Cambiar Extensiones</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./no-existe</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Cambiar Extensiones</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-form">
+            <div class="tui-field is-focused">
+              <span class="tui-field-label">Carpeta:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-val">./no-existe</span><span class="tui-cursor" aria-hidden="true"></span>
+              <span class="tui-field-error">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>
+                </svg>
+                <span>la carpeta "./no-existe" no existe</span>
+              </span>
+            </div>
+
+            <div class="tui-field">
+              <span class="tui-field-label">Extensión actual:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-placeholder">ej. .jpeg</span>
+              <span class="tui-field-error">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>
+                </svg>
+                <span>debes indicar la extensión actual</span>
+              </span>
+            </div>
+
+            <div class="tui-field">
+              <span class="tui-field-label">Nueva extensión:</span>
+              <span class="tui-caret">&gt;</span>
+              <span class="tui-val">.jpg</span>
+            </div>
+
+            <div class="tui-field">
+              <span class="tui-field-label">¿Incluir subcarpetas?</span>
+              <span class="tui-confirm-buttons">
+                <span class="tui-btn-opt">Yes</span>
+                <span class="tui-btn-opt is-active">No</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="tui-quick-actions">
+            <button type="button" class="tui-action-btn is-primary" data-set-state="filled">
+              <span>Corregir parámetros</span>
+            </button>
+            <a class="tui-action-btn" href="01-main-menu.html">
+              <span>Esc · Menú principal</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 4: ERROR DE PLANIFICACIÓN — EXTENSIÓN IDÉNTICA (ext_changer.go:99 + app.go:206) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="same-ext-error"
+      data-state-label="4. Error (Misma extensión)"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Cambiar Extensiones</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./fotos</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+            <span class="tui-sep" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+              </svg>
+            </span>
+            <span class="tui-section">Cambiar Extensiones</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-status-line is-error">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>
+            </svg>
+            <span>Error: la extensión actual y la nueva son idénticas (.jpg)</span>
+          </div>
+
+          <div class="tui-prompt">Presiona Enter para continuar</div>
+          <div class="tui-menu">
+            <button type="button" class="tui-menu-item is-selected" data-set-state="default">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Continuar</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>

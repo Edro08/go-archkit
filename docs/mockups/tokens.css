@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Archkit v2.0 Design Tokens — Interactive Mockups
+   Extracted faithfully from internal/ui/theme.go (lipgloss.AdaptiveColor)
+   with full Light + Dark OLED Black (#000000) theme support.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.375rem;   /* 22px */
+  --text-2xl: 1.75rem;   /* 28px */
+
+  /* Spacing scale */
+  --space-1: 0.25rem;    /* 4px */
+  --space-2: 0.5rem;     /* 8px */
+  --space-3: 0.75rem;    /* 12px */
+  --space-4: 1rem;       /* 16px */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px */
+  --space-8: 2rem;       /* 32px */
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Light theme surfaces & text (mapped from internal/ui/theme.go Light) */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --bg-elevated: #ffffff;
+
+  --text-primary: #1e293b;       /* colorText.Light */
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;     /* FocusedButton.Foreground */
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Semantic accents (exact hex from internal/ui/theme.go Light) */
+  --accent-primary: #4f46e5;     /* colorPrimary.Light (Índigo) */
+  --accent-primary-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-cyan: #0284c7;        /* colorAccent.Light (Cyan) */
+
+  --status-success: #16a34a;     /* colorSuccess.Light (Verde) */
+  --status-success-soft: #dcfce7;
+  --status-warning: #ea580c;     /* colorWarning.Light (Naranja) */
+  --status-warning-soft: #ffedd5;
+  --status-error: #dc2626;       /* colorError.Light (Rojo) */
+  --status-error-soft: #fee2e2;
+
+  /* TUI Terminal palette — Light Terminal */
+  --tui-bg: #ffffff;
+  --tui-chrome-bg: #f1f5f9;
+  --tui-chrome-border: #e2e8f0;
+  --tui-chrome-text: #475569;
+  --tui-text: #1e293b;           /* colorText.Light */
+  --tui-dim: #94a3b8;            /* colorDim.Light */
+  --tui-divider: #cbd5e1;
+  --tui-primary: #4f46e5;        /* colorPrimary.Light */
+  --tui-accent: #0284c7;         /* colorAccent.Light */
+  --tui-success: #16a34a;        /* colorSuccess.Light */
+  --tui-warning: #ea580c;        /* colorWarning.Light */
+  --tui-error: #dc2626;          /* colorError.Light */
+  --tui-btn-fg: #ffffff;
+  --tui-hover-bg: rgba(79, 70, 229, 0.06);
+  --tui-focus-bg: rgba(79, 70, 229, 0.08);
+  --tui-dot: #cbd5e1;
+
+  /* Skeleton & shadows */
+  --skeleton-base: #e2e8f0;
+  --skeleton-shine: #f1f5f9;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-frame: 0 24px 60px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="dark"] {
+  /* Dark OLED Black palette (mapped from internal/ui/theme.go Dark) */
+  --bg-canvas: #000000;          /* Pure OLED Black */
+  --bg-surface: #09090b;
+  --bg-surface-muted: #121216;
+  --bg-elevated: #16161c;
+
+  --text-primary: #f1f5f9;       /* colorText.Dark */
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;         /* colorDim.Dark */
+  --text-on-accent: #ffffff;     /* FocusedButton.Foreground */
+
+  --border-subtle: #181a22;
+  --border-strong: #272a36;
+
+  /* Semantic accents (exact hex from internal/ui/theme.go Dark) */
+  --accent-primary: #818cf8;     /* colorPrimary.Dark (Índigo) */
+  --accent-primary-hover: #a5b4fc;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --accent-cyan: #38bdf8;        /* colorAccent.Dark (Cyan) */
+
+  --status-success: #4ade80;     /* colorSuccess.Dark (Verde) */
+  --status-success-soft: rgba(74, 222, 128, 0.14);
+  --status-warning: #fb923c;     /* colorWarning.Dark (Naranja) */
+  --status-warning-soft: rgba(251, 146, 60, 0.14);
+  --status-error: #f87171;       /* colorError.Dark (Rojo) */
+  --status-error-soft: rgba(248, 113, 113, 0.16);
+
+  /* TUI Terminal palette — Dark OLED Black (#000000) */
+  --tui-bg: #000000;             /* Pure OLED Black */
+  --tui-chrome-bg: #0a0a0d;
+  --tui-chrome-border: #1e202b;
+  --tui-chrome-text: #94a3b8;
+  --tui-text: #f1f5f9;           /* colorText.Dark */
+  --tui-dim: #64748b;            /* colorDim.Dark */
+  --tui-divider: #334155;
+  --tui-primary: #818cf8;        /* colorPrimary.Dark */
+  --tui-accent: #38bdf8;         /* colorAccent.Dark */
+  --tui-success: #4ade80;        /* colorSuccess.Dark */
+  --tui-warning: #fb923c;        /* colorWarning.Dark */
+  --tui-error: #f87171;          /* colorError.Dark */
+  --tui-btn-fg: #ffffff;
+  --tui-hover-bg: rgba(129, 140, 248, 0.10);
+  --tui-focus-bg: rgba(129, 140, 248, 0.14);
+  --tui-dot: #3f3f46;
+
+  /* Skeleton & shadows */
+  --skeleton-base: #14161e;
+  --skeleton-shine: #232634;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.75);
+  --shadow-frame: 0 28px 70px rgba(0, 0, 0, 0.85);
+}

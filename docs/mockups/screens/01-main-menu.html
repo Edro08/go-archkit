@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-state="default">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01 · Menú Principal — Archkit v2.0</title>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../mockup-shell.css" />
+  </head>
+  <body class="mockup-screen mockup-tui">
+    <!-- SUB-STATE 1: MENÚ PRINCIPAL (OPCIÓN 1 ACTIVA) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="default"
+      data-state-label="1. Menú Principal"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Terminal</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-prompt">¿Qué deseas hacer hoy?</div>
+          <nav class="tui-menu" aria-label="Operaciones de Archkit">
+            <a class="tui-menu-item is-selected" href="02-ext-changer.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Cambiar extensiones (.jpeg</span>
+              <span class="tui-inline-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                </svg>
+              </span>
+              <span>.jpg)</span>
+            </a>
+
+            <a class="tui-menu-item" href="03-numbering.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Numerar archivos en serie (001, 002...)</span>
+            </a>
+
+            <a class="tui-menu-item" href="04-renamer.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Buscar y reemplazar / Prefijos / Sufijos</span>
+            </a>
+
+            <a class="tui-menu-item" href="05-normalizer.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Normalizar formato (kebab, snake, camel)</span>
+            </a>
+
+            <button type="button" class="tui-menu-item" data-set-state="exit">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Salir</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 2: NAVEGACIÓN ACTIVA EN OPCIÓN 4 -->
+    <section
+      class="tui-view-shell"
+      data-state-view="focus-norm"
+      data-state-label="2. Selección (Normalizar)"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Terminal</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>./</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-prompt">¿Qué deseas hacer hoy?</div>
+          <nav class="tui-menu" aria-label="Operaciones de Archkit">
+            <a class="tui-menu-item" href="02-ext-changer.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Cambiar extensiones (.jpeg</span>
+              <span class="tui-inline-arrow" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                </svg>
+              </span>
+              <span>.jpg)</span>
+            </a>
+
+            <a class="tui-menu-item" href="03-numbering.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Numerar archivos en serie (001, 002...)</span>
+            </a>
+
+            <a class="tui-menu-item" href="04-renamer.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Buscar y reemplazar / Prefijos / Sufijos</span>
+            </a>
+
+            <a class="tui-menu-item is-selected" href="05-normalizer.html">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Normalizar formato (kebab, snake, camel)</span>
+            </a>
+
+            <button type="button" class="tui-menu-item" data-set-state="exit">
+              <span class="tui-menu-indicator" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                  <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </span>
+              <span>Salir</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="tui-footer">
+          <hr class="tui-divider" />
+          <div class="tui-keys">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+            </svg>
+            <span class="tui-key-item"><strong>↑/↓</strong> Navigate</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>←/→</strong> Toggle</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Enter</strong> Submit</span>
+            <span class="tui-key-sep" aria-hidden="true"></span>
+            <span class="tui-key-item"><strong>Esc</strong> Back</span>
+          </div>
+        </footer>
+      </main>
+    </section>
+
+    <!-- SUB-STATE 3: SALIDA / DESPEDIDA (app.go:34-36) -->
+    <section
+      class="tui-view-shell"
+      data-state-view="exit"
+      data-state-label="3. Salida (Hasta pronto)"
+    >
+      <div class="tui-window-bar">
+        <span class="tui-window-title">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+          </svg>
+          <span>archkit.exe — Terminal</span>
+        </span>
+        <span class="tui-window-meta">
+          <span class="tui-cwd-chip">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+            <span>exit 0</span>
+          </span>
+          <span class="tui-dots" aria-hidden="true">
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+            <span class="tui-dot"></span>
+          </span>
+        </span>
+      </div>
+
+      <main class="tui-body">
+        <header class="tui-header">
+          <div class="tui-title-line">
+            <span class="tui-brand">Archkit v2.0</span>
+          </div>
+          <hr class="tui-divider" />
+        </header>
+
+        <div class="tui-group">
+          <div class="tui-status-line is-muted">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+            </svg>
+            <span>Hasta pronto.</span>
+          </div>
+
+          <div class="tui-shell-prompt">
+            <strong>PS ./&gt;</strong> ./archkit.exe<span class="tui-cursor" aria-hidden="true"></span>
+          </div>
+
+          <div class="tui-quick-actions">
+            <button type="button" class="tui-action-btn is-primary" data-set-state="default">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10zM7 17l4-4-4-4-1.41 1.41L8.17 13l-2.58 2.59L7 17zm5 0h6v-2h-6v2z"/>
+              </svg>
+              <span>Relanzar Archkit</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <script src="../mockup-shell.js"></script>
+  </body>
+</html>
